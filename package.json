@@ -23,19 +23,19 @@
     ]
   },
   "scripts": {
-    "build": "cross-env NODE_ENV=production webpack",
+    "build": "node init && cross-env NODE_ENV=production webpack",
     "test": "cross-env NODE_ENV=test webpack && mocha dist/tests.js",
     "analyze": "cross-env NODE_ENV=production webpack --env.analyze",
-    "start:dev": "cross-env NODE_ENV=development webpack --watch",
-    "start:sample:chrome": "cross-env NODE_ENV=development cross-env TARGET_BROWSER=chrome webpack --config sample/webpack.plugin.js --watch",
-    "start:sample:firefox": "cross-env NODE_ENV=development cross-env TARGET_BROWSER=firefox webpack --config sample/webpack.plugin.js --watch",
+    "start:dev": "node init && cross-env NODE_ENV=development webpack --watch",
+    "start:sample:chrome": "node init && cross-env NODE_ENV=development cross-env TARGET_BROWSER=chrome webpack --config sample/webpack.plugin.js --watch",
+    "start:sample:firefox": "node init && cross-env NODE_ENV=development cross-env TARGET_BROWSER=firefox webpack --config sample/webpack.plugin.js --watch",
     "prepublishOnly": "npm run build",
     "lint": "eslint \"{src,client,typings,specs}/**/*.ts\" --fix --format codeframe",
     "format": "prettier --write \"{src,client,typings,specs}/**/*.ts\"",
     "lint:files": "eslint --fix --format codeframe",
     "format:files": "prettier --write"
   },
-  "author": "Rubens Pinheiro Gonçalves Cavalcante",
+  "author": "Rubens Pinheiro Gon\u00e7alves Cavalcante",
   "license": "MIT",
   "bugs": {
     "url": "https://github.com/SimplifyJobs/webpack-ext-reloader/issues"
@@ -67,14 +67,14 @@
     "webpack": "^5.61.0"
   },
   "devDependencies": {
-    "@babel/core": "7.25.9",
+    "@babel/core": "7.26.0",
     "@babel/eslint-parser": "7.25.9",
     "@babel/plugin-proposal-class-properties": "7.18.6",
     "@babel/plugin-proposal-logical-assignment-operators": "7.20.7",
     "@babel/plugin-proposal-object-rest-spread": "7.20.7",
     "@babel/plugin-syntax-dynamic-import": "7.8.3",
     "@babel/plugin-transform-regenerator": "7.25.9",
-    "@babel/preset-env": "7.25.9",
+    "@babel/preset-env": "7.26.0",
     "@types/chai": "4.3.20",
     "@types/lodash": "4.17.12",
     "@types/minimist": "1.2.5",
